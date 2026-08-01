@@ -1,0 +1,237 @@
+﻿using Vad.Scroll.Server.Network.Connection;
+using Vad.Scroll.Titan.Logic.Message;
+using Vad.Scroll.Titan.Logic.Math;
+using Vad.Scroll.Titan.Logic.Debug;
+using Vad.Scroll.Logic.Message.Auth;
+using Vad.Scroll.Logic.Message.Home;
+using Vad.Scroll.Logic.Message.Friends;
+using Vad.Scroll.Logic.Entry.Friends;
+using Vad.Scroll.Logic.Home;
+using Vad.Scroll.Logic.Avatar;
+using Vad.Scroll.Logic.Timer;
+using Vad.Scroll.Logic.Spell;
+namespace Vad.Scroll.Server.Protocol;
+
+class MessageManager
+{
+    private ClientConnection _connection;
+
+    public MessageManager(ClientConnection connection)
+    {
+        this._connection = connection;
+    }
+
+    public async Task ReceiveMessage(PiranhaMessage message)
+    {
+        int messageType = message.GetMessageType();
+
+        if (messageType != 10108)
+        {
+            Debugger.Log($"MessageManager.ReceiveMessage: type={messageType}, name: "  + message.GetType().Name);
+        }
+
+        switch (messageType)
+        {
+            case 10101:
+                await this.OnLoginMessageReceived((LoginMessage)message);
+                break;
+            case 10108:
+                await OnKeepAliveMessage();
+                break;
+            case 10513:
+                await OnAskForPlayingFacebookFriendsMessage();
+                break;
+        }
+    }
+
+    private async Task OnLoginMessageReceived(LoginMessage loginMessage)
+    {
+
+        Debugger.Log($"New connection! id={loginMessage.GetAccountId()}, passToken={loginMessage.GetPassToken()}, client version={loginMessage.GetMajorVersion()}.{loginMessage.GetBuild()}.{loginMessage.GetMinorVersion()}, device={loginMessage.GetDevice()}, OsVersion={loginMessage.GetOSVersion()}");
+        Debugger.Log($"client sha={loginMessage.GetResourceSHA()}");
+
+        LoginOkMessage loginOkMessage = new();
+        loginOkMessage.SetId(new LogicLong(0, 1));
+
+        OwnHomeDataMessage ownHomeDataMessage = new OwnHomeDataMessage();
+
+        LogicClientHome logicClientHome = new();
+
+        LogicTimer logicTimer = new();
+        logicTimer.SetTicksTotal(0);
+        logicTimer.SetTicksRemaining(0);
+        logicTimer.SetEndTimeStamp(0);
+
+        logicClientHome.SetHomeId(new LogicLong(0, 1));
+        logicClientHome.SetChecksum(0);
+        logicClientHome.SetMaxChestCount(0);
+        logicClientHome.SetTimer(logicTimer);
+        logicClientHome.SetDonationCapacity(0);
+
+        List<LogicSpellDeck> spellDecks = [];
+        List<LogicSpell> spells = [];
+
+        LogicSpell spell1 = new();
+        spell1.SetSpellType(26);
+        spell1.SetSpellId(0);
+        spell1.SetLevelIndex(2);
+        spell1.SetCreateTieme(1);
+        spell1.SetMaterialCount(1);
+        spell1.SetShowNewCount(1);
+        spell1.SetRecentUseCount(1);
+        spell1.SetNewUpgradeAvailable(false);
+        spell1.SetIsShowNewIcon(true);
+
+        LogicSpell spell2 = new();
+        spell2.SetSpellType(26);
+        spell2.SetSpellId(1);
+        spell2.SetLevelIndex(2);
+        spell1.SetCreateTieme(1);
+        spell2.SetMaterialCount(1);
+        spell2.SetShowNewCount(1);
+        spell2.SetRecentUseCount(1);
+        spell2.SetNewUpgradeAvailable(false);
+        spell2.SetIsShowNewIcon(true);
+
+        LogicSpell spell3 = new();
+        spell3.SetSpellType(26);
+        spell3.SetSpellId(13);
+        spell3.SetLevelIndex(2);
+        spell3.SetCreateTieme(1);
+        spell3.SetMaterialCount(1);
+        spell3.SetShowNewCount(1);
+        spell3.SetRecentUseCount(1);
+        spell3.SetNewUpgradeAvailable(false);
+        spell3.SetIsShowNewIcon(true);
+
+        LogicSpell spell4 = new();
+        spell4.SetSpellType(28);
+        spell4.SetSpellId(1);
+        spell4.SetLevelIndex(2);
+        spell4.SetCreateTieme(1);
+        spell4.SetMaterialCount(1);
+        spell4.SetShowNewCount(1);
+        spell4.SetRecentUseCount(1);
+        spell4.SetNewUpgradeAvailable(false);
+        spell4.SetIsShowNewIcon(true);
+
+        LogicSpell spell5 = new();
+        spell5.SetSpellType(28);
+        spell5.SetSpellId(0);
+        spell5.SetLevelIndex(2);
+        spell5.SetCreateTieme(1);
+        spell5.SetMaterialCount(1);
+        spell5.SetShowNewCount(1);
+        spell5.SetRecentUseCount(1);
+        spell5.SetNewUpgradeAvailable(false);
+        spell5.SetIsShowNewIcon(true);
+
+        LogicSpell spell6 = new();
+        spell6.SetSpellType(26);
+        spell6.SetSpellId(3);
+        spell6.SetLevelIndex(2);
+        spell6.SetCreateTieme(1);
+        spell6.SetMaterialCount(1);
+        spell6.SetShowNewCount(1);
+        spell6.SetRecentUseCount(1);
+        spell6.SetNewUpgradeAvailable(false);
+        spell6.SetIsShowNewIcon(true);
+
+        spells.AddRange(spell1, spell2, spell3, spell4, spell5, spell6);
+
+        LogicSpellDeck logicSpellDeck1 = new();
+        logicSpellDeck1.SetLogicSpell(spells);
+        spellDecks.Add(logicSpellDeck1);
+
+        logicClientHome.SetSpellDecks(spellDecks);
+
+        LogicSpellCollection logicSpellCollection = new();
+        logicSpellCollection.SetLogicSpell(spells);
+        logicSpellCollection.SetCurrentSort(0);
+
+        logicClientHome.SetSpellCollection(logicSpellCollection);
+        logicClientHome.SetSelectedDeck(0);
+        logicClientHome.SetChestCount(0);
+        logicClientHome.SetIsFreeChestAvailable(false);
+        logicClientHome.SetIsPurchasedChest(false);
+        logicClientHome.SetStarsToStarChest(1);
+        logicClientHome.SetIsStartStarChestTimer(false);
+        logicClientHome.SetIsCrownChestAvailable(false);
+        logicClientHome.SetPageOpened(2);
+        logicClientHome.SetLastShownLevelUp(10);
+        logicClientHome.SetArena(1);
+        logicClientHome.SetShopSeed(1);
+        logicClientHome.SetShopWeekday(1);
+        logicClientHome.SetShopWeekdaySeen(1);
+        logicClientHome.SetShopAvailableSpellCount(0);
+        logicClientHome.SetFreeChestDiamondIndex(0);
+        logicClientHome.SetCrownChestDiamondLoopLength(0);
+        logicClientHome.SetBattleCount(999);
+        logicClientHome.SetRoyalTVflag1(0);
+        logicClientHome.SetRoyalTVflag2(0);
+        logicClientHome.SetRoyalTVflag3(0);
+        logicClientHome.SetReplaySeenCount(0);
+        logicClientHome.SetSpellListCount(0);
+
+        LogicClientAvatar logicClientAvatar = new();
+        logicClientAvatar.SetId(new LogicLong(0, 1));
+        logicClientAvatar.SetName("VadimNotDev");
+        logicClientAvatar.SetIsNameByUser(true);
+        logicClientAvatar.SetNameChangeState(0);
+        logicClientAvatar.SetArena(1);
+        logicClientAvatar.SetScore(999);
+        logicClientAvatar.SetGold(99);
+        logicClientAvatar.SetDiamonds(999);
+        logicClientAvatar.SetFreeDiamonds(0);
+        logicClientAvatar.SetExpPoints(20);
+        logicClientAvatar.SetExpLevel(10);
+        logicClientAvatar.SetCumulativePurchasedDiamonds(0);
+        logicClientAvatar.SetIsInAlliance(false);
+        logicClientAvatar.SetBattleCount(999);
+        logicClientAvatar.SetWinCount(990);
+        logicClientAvatar.SetLoseCount(0);
+        logicClientAvatar.SetWinLoseStreak(0);
+        logicClientAvatar.SetNpcWinCount(9);
+        logicClientAvatar.SetNpcLoseCount(0);
+        logicClientAvatar.SetIsStartingArena(false);
+
+        ownHomeDataMessage.SetLogicClientHome(logicClientHome);
+        ownHomeDataMessage.SetLogicClientAvatar(logicClientAvatar);
+
+        ownHomeDataMessage.SetRandomSeed(0);
+
+
+        await _connection.SendMessage(loginOkMessage);
+        await _connection.SendMessage(ownHomeDataMessage);
+    }
+
+    private async Task OnKeepAliveMessage()
+    {
+        KeepAliveServerMessage keepAliveServerMessage = new();
+        await _connection.SendMessage(keepAliveServerMessage);
+    }
+
+    private async Task OnAskForPlayingFacebookFriendsMessage()
+    {
+        List<FriendEntry> friendList = [];
+        FriendEntry friend1 = new();
+        friend1.SetId(new LogicLong(0, 2));
+        friend1.SetName("Friend1");
+        friend1.SetFacebookId("FacebookId");
+        friend1.SetGameCenterId("GameCenterId");
+        friend1.SetExpLevel(9);
+        friend1.SetScore(99);
+        friend1.SetIsInAlliance(false);
+        friend1.SetProfilePictureUrl("");
+
+        friendList.Add(friend1);
+
+        FriendListMessage friendListMessage = new();
+        friendListMessage.SetListType(2);
+        friendListMessage.SetFriendEntry(friendList);
+
+        await _connection.SendMessage(friendListMessage);
+    }
+
+
+}
