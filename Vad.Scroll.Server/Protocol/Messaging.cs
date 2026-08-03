@@ -34,7 +34,7 @@ namespace Vad.Scroll.Server.Protocol
             _receiveEncrypter = new RC4Encrypter(_rc4Key, "nonce");
             _sendEncrypter = new RC4Encrypter(_rc4Key, "nonce");
 
-            _factory = new LogicGameMessageFactory();
+            _factory = new LogicScrollMessageFactory();
         }
 
         public PiranhaMessage? NextMessage()

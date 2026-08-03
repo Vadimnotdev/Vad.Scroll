@@ -1,15 +1,21 @@
-﻿using Vad.Scroll.Server.Network.Connection;
-using Vad.Scroll.Titan.Logic.Message;
-using Vad.Scroll.Titan.Logic.Math;
-using Vad.Scroll.Titan.Logic.Debug;
-using Vad.Scroll.Logic.Message.Auth;
-using Vad.Scroll.Logic.Message.Home;
-using Vad.Scroll.Logic.Message.Friends;
-using Vad.Scroll.Logic.Entry.Friends;
-using Vad.Scroll.Logic.Home;
+﻿using Microsoft.VisualBasic;
 using Vad.Scroll.Logic.Avatar;
-using Vad.Scroll.Logic.Timer;
+using Vad.Scroll.Logic.Entry.Friends;
+using Vad.Scroll.Logic.Entry.RoyalTV;
+using Vad.Scroll.Logic.Entry.Stream;
+using Vad.Scroll.Logic.Home;
+using Vad.Scroll.Logic.Message.ActivityLog;
+using Vad.Scroll.Logic.Message.Auth;
+using Vad.Scroll.Logic.Message.Avatar;
+using Vad.Scroll.Logic.Message.Friends;
+using Vad.Scroll.Logic.Message.Home;
+using Vad.Scroll.Logic.Message.RoyalTV;
 using Vad.Scroll.Logic.Spell;
+using Vad.Scroll.Logic.Timer;
+using Vad.Scroll.Server.Network.Connection;
+using Vad.Scroll.Titan.Logic.Debug;
+using Vad.Scroll.Titan.Logic.Math;
+using Vad.Scroll.Titan.Logic.Message;
 namespace Vad.Scroll.Server.Protocol;
 
 class MessageManager
@@ -40,6 +46,15 @@ class MessageManager
                 break;
             case 10513:
                 await OnAskForPlayingFacebookFriendsMessage();
+                break;
+            case 14405:
+                await OnAskForAvatarStreamMessage();
+                break;
+            case 14402:
+                await OnAskForTVContentMessage();
+                break;
+            case 14406:
+                await OnAskForBattleReplayStreamMessage((AskForBattleReplayStreamMessage)message);
                 break;
         }
     }
@@ -231,6 +246,30 @@ class MessageManager
         friendListMessage.SetFriendEntry(friendList);
 
         await _connection.SendMessage(friendListMessage);
+    }
+
+    private async Task OnAskForAvatarStreamMessage()
+    {
+        List<AvatarStreamEntry> avatarStreamEntries = [];
+        AvatarStreamMessage avatarStreamMessage = new();
+        avatarStreamMessage.SetAvatarStreamEntry(avatarStreamEntries);
+        await _connection.SendMessage(avatarStreamMessage);
+    }
+
+    private async Task OnAskForTVContentMessage()
+    {
+        List<RoyalTVEntry> royalTVEntries = [];
+        RoyalTVContentMessage royalTVContentMessage = new();
+        royalTVContentMessage.SetRoyalTVEntries(royalTVEntries);
+        await _connection.SendMessage(royalTVContentMessage);
+    }
+
+    private async Task OnAskForBattleReplayStreamMessage(AskForBattleReplayStreamMessage message)
+    {
+        List<AvatarStreamEntry> avatarStreamEntries = [];
+        AvatarStreamMessage avatarStreamMessage = new();
+        avatarStreamMessage.SetAvatarStreamEntry(avatarStreamEntries);
+        await _connection.SendMessage(avatarStreamMessage);
     }
 
 

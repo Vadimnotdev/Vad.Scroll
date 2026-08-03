@@ -3,24 +3,32 @@
     using Vad.Scroll.Logic.Message;
     using Vad.Scroll.Titan.Logic.Message;
     using Vad.Scroll.Logic.Message.Auth;
+    using Vad.Scroll.Logic.Message.Home;
     using Vad.Scroll.Logic.Message.Friends;
-    public class LogicGameMessageFactory : LogicMessageFactory
+    using Vad.Scroll.Logic.Message.Avatar;
+    using Vad.Scroll.Logic.Message.RoyalTV;
+    using Vad.Scroll.Logic.Message.ActivityLog;
+    public class LogicScrollMessageFactory : LogicMessageFactory
     {
-        public static LogicGameMessageFactory Instance;
+        public static LogicScrollMessageFactory Instance;
 
-        static LogicGameMessageFactory()
+        static LogicScrollMessageFactory()
         {
-            Instance = new LogicGameMessageFactory();
+            Instance = new LogicScrollMessageFactory();
         }
 
 
         private readonly Dictionary<int, Type> _allMessages;
-        public LogicGameMessageFactory() : base()
+        public LogicScrollMessageFactory() : base()
         {
             _allMessages = new Dictionary<int, Type> {
                 { 10101, typeof(LoginMessage) },
                 { 10108, typeof(KeepAliveMessage)},
-                {10513, typeof(AskForPlayingFacebookFriendsMessage)}
+                {10513, typeof(AskForPlayingFacebookFriendsMessage)},
+                {14405, typeof(AskForAvatarStreamMessage) },
+                {10107, typeof(ClientCapabilitiesMessage) },
+                {14402, typeof(AskForTVContentMessage) },
+                {14406, typeof (AskForBattleReplayStreamMessage) },
             };
         }
 

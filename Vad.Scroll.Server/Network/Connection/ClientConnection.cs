@@ -5,8 +5,6 @@ using Vad.Scroll.Server.Protocol;
 using Vad.Scroll.Titan.Logic;
 using Vad.Scroll.Titan.Logic.Math;
 using Vad.Scroll.Titan.Logic.Message;
-using Vad.Scroll.Titan.Logic.Debug;
-
 namespace Vad.Scroll.Server.Network.Connection;
 
 public class ClientConnection
