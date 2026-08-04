@@ -1,6 +1,7 @@
 ﻿using Microsoft.VisualBasic;
 using Vad.Scroll.Logic.Avatar;
 using Vad.Scroll.Logic.Entry.Friends;
+using Vad.Scroll.Logic.Entry.Ranking;
 using Vad.Scroll.Logic.Entry.RoyalTV;
 using Vad.Scroll.Logic.Entry.Stream;
 using Vad.Scroll.Logic.Home;
@@ -9,6 +10,7 @@ using Vad.Scroll.Logic.Message.Auth;
 using Vad.Scroll.Logic.Message.Avatar;
 using Vad.Scroll.Logic.Message.Friends;
 using Vad.Scroll.Logic.Message.Home;
+using Vad.Scroll.Logic.Message.Ranking;
 using Vad.Scroll.Logic.Message.RoyalTV;
 using Vad.Scroll.Logic.Spell;
 using Vad.Scroll.Logic.Timer;
@@ -58,6 +60,9 @@ class MessageManager
                 break;
             case 14113:
                 await OnVisitHomeMessage((VisitHomeMessage)message);
+                break;
+            case 14403:
+                await OnAskForAvatarRankingListMessage((AskForAvatarRankingListMessage)message);
                 break;
         }
     }
@@ -425,6 +430,38 @@ class MessageManager
         visitedHomeDataMessage.SetVisitorAvatar(logicClientAvatar);
 
         await _connection.SendMessage(visitedHomeDataMessage);
+    }
+
+    private async Task OnAskForAvatarRankingListMessage(AskForAvatarRankingListMessage message)
+    {
+        List<RankingEntry> rankingEntries = [];
+
+        RankingEntry rankingEntry1 = new();
+        rankingEntry1.SetId(new LogicLong(0, 2));
+        rankingEntry1.SetName("Default_Name");
+        rankingEntry1.SetScore(110);
+        rankingEntry1.SetPreviousOrder(0);
+
+        rankingEntries.Add(rankingEntry1);
+
+        List<AvatarRankingEntry> avatarankingEntries = [];
+
+        for (int i = 0; i < rankingEntries.Count; i++)
+        {
+            AvatarRankingEntry avatarRankingEntry =  new();
+            avatarRankingEntry.SetRankingEntry(rankingEntries[i]);
+            avatarRankingEntry.SetExpLevel(10);
+            avatarRankingEntry.SetCountry("US");
+            avatarRankingEntry.SetHomeId(new LogicLong(0, 2));
+            avatarRankingEntry.SetIsInAlliance(false);
+
+            avatarankingEntries.Add(avatarRankingEntry);
+        }
+
+        AvatarRankingListMessage avatarRankingListMessage = new();
+        avatarRankingListMessage.SetAvatarRankEntries(avatarankingEntries);
+
+        await _connection.SendMessage(avatarRankingListMessage);
     }
 
 

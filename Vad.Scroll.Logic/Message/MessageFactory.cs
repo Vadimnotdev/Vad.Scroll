@@ -9,6 +9,8 @@
     using Vad.Scroll.Logic.Message.RoyalTV;
     using Vad.Scroll.Logic.Message.ActivityLog;
     using Vad.Scroll.Logic.Message.GameCenter;
+    using Vad.Scroll.Logic.Message.Mission;
+    using Vad.Scroll.Logic.Message.Ranking;
     public class LogicScrollMessageFactory : LogicMessageFactory
     {
         public static LogicScrollMessageFactory Instance;
@@ -33,6 +35,8 @@
                 {10113, typeof(SetDeviceTokenMessage) },
                 {14212, typeof(BindGamecenterAccountMessage) },
                 {14113, typeof(VisitHomeMessage) },
+                {14104, typeof(StartMissionMessage) },
+                {14403, typeof(AskForAvatarRankingListMessage) },
             };
         }
 

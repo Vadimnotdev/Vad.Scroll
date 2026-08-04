@@ -4,17 +4,20 @@ namespace Vad.Scroll.Logic.Message.Mission
 {
     public class StartMissionMessage : PiranhaMessage
     {
-        private int missionId;
+        private int _missionId;
         public override void Decode()
         {
             base.Decode();
-            missionId = ByteStreamHelper.ReadDataReference(stream);
+            _missionId = ByteStreamHelper.ReadDataReference(stream);
         }
 
-
+        public int GetMissionId()
+        {
+            return _missionId;
+        }
         public override int GetMessageType()
         {
-            return 10108;
+            return 14104;
         }
     }
 }
