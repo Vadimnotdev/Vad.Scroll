@@ -516,32 +516,41 @@ namespace Vad.Scroll.Titan.Logic.DataStream
         }
 
 
-        public byte[] ReadBytes(int length, int maxCapacity)
+        public byte[]? ReadBytes(int length, int maxCapacity)
         {
             _bitOffset = 0;
 
-            if (length <= -1)
-            {
-                if (length != -1)
-                {
-                    Console.WriteLine("Negative readBytes length encountered.");
-                }
-
-                return null;
-            }
+            if (length <= -1) return null;
 
             if (length <= maxCapacity)
             {
                 byte[] array = new byte[length];
-                Buffer.BlockCopy(_buffer, _offset, array, 0, length);
                 _offset += length;
                 return array;
             }
 
-            Console.WriteLine($"readBytes too long array, max {maxCapacity}");
+            return null;
+        }
+
+        public byte[]? ReadBytes(int maxCapacity = 900000)
+        {
+            int length = ReadInt();
+
+            _bitOffset = 0;
+
+            if (length <= -1) return null;
+
+            if (length <= maxCapacity)
+            {
+                byte[] array = new byte[length];
+                _offset += length;
+                return array;
+            }
 
             return null;
         }
+
+
 
         public LogicLong ReadLong()
         {

@@ -56,6 +56,9 @@ class MessageManager
             case 14406:
                 await OnAskForBattleReplayStreamMessage((AskForBattleReplayStreamMessage)message);
                 break;
+            case 14113:
+                await OnVisitHomeMessage((VisitHomeMessage)message);
+                break;
         }
     }
 
@@ -270,6 +273,158 @@ class MessageManager
         AvatarStreamMessage avatarStreamMessage = new();
         avatarStreamMessage.SetAvatarStreamEntry(avatarStreamEntries);
         await _connection.SendMessage(avatarStreamMessage);
+    }
+
+    private async Task OnVisitHomeMessage(VisitHomeMessage message)
+    {
+        VisitedHomeDataMessage visitedHomeDataMessage = new();
+        visitedHomeDataMessage.SetSecondsSinceLastSave(0);
+
+        LogicClientHome logicClientHome = new();
+
+        LogicTimer logicTimer = new();
+        logicTimer.SetTicksTotal(0);
+        logicTimer.SetTicksRemaining(0);
+        logicTimer.SetEndTimeStamp(0);
+
+        logicClientHome.SetHomeId(message.GetHomeId());
+        logicClientHome.SetChecksum(0);
+        logicClientHome.SetMaxChestCount(0);
+        logicClientHome.SetTimer(logicTimer);
+        logicClientHome.SetDonationCapacity(0);
+
+        List<LogicSpellDeck> spellDecks = [];
+        List<LogicSpell> spells = [];
+
+        LogicSpell spell1 = new();
+        spell1.SetSpellType(26);
+        spell1.SetSpellId(0);
+        spell1.SetLevelIndex(2);
+        spell1.SetCreateTieme(1);
+        spell1.SetMaterialCount(1);
+        spell1.SetShowNewCount(1);
+        spell1.SetRecentUseCount(1);
+        spell1.SetNewUpgradeAvailable(false);
+        spell1.SetIsShowNewIcon(true);
+
+        LogicSpell spell2 = new();
+        spell2.SetSpellType(26);
+        spell2.SetSpellId(1);
+        spell2.SetLevelIndex(2);
+        spell1.SetCreateTieme(1);
+        spell2.SetMaterialCount(1);
+        spell2.SetShowNewCount(1);
+        spell2.SetRecentUseCount(1);
+        spell2.SetNewUpgradeAvailable(false);
+        spell2.SetIsShowNewIcon(true);
+
+        LogicSpell spell3 = new();
+        spell3.SetSpellType(26);
+        spell3.SetSpellId(13);
+        spell3.SetLevelIndex(2);
+        spell3.SetCreateTieme(1);
+        spell3.SetMaterialCount(1);
+        spell3.SetShowNewCount(1);
+        spell3.SetRecentUseCount(1);
+        spell3.SetNewUpgradeAvailable(false);
+        spell3.SetIsShowNewIcon(true);
+
+        LogicSpell spell4 = new();
+        spell4.SetSpellType(28);
+        spell4.SetSpellId(1);
+        spell4.SetLevelIndex(2);
+        spell4.SetCreateTieme(1);
+        spell4.SetMaterialCount(1);
+        spell4.SetShowNewCount(1);
+        spell4.SetRecentUseCount(1);
+        spell4.SetNewUpgradeAvailable(false);
+        spell4.SetIsShowNewIcon(true);
+
+        LogicSpell spell5 = new();
+        spell5.SetSpellType(28);
+        spell5.SetSpellId(0);
+        spell5.SetLevelIndex(2);
+        spell5.SetCreateTieme(1);
+        spell5.SetMaterialCount(1);
+        spell5.SetShowNewCount(1);
+        spell5.SetRecentUseCount(1);
+        spell5.SetNewUpgradeAvailable(false);
+        spell5.SetIsShowNewIcon(true);
+
+        LogicSpell spell6 = new();
+        spell6.SetSpellType(26);
+        spell6.SetSpellId(3);
+        spell6.SetLevelIndex(2);
+        spell6.SetCreateTieme(1);
+        spell6.SetMaterialCount(1);
+        spell6.SetShowNewCount(1);
+        spell6.SetRecentUseCount(1);
+        spell6.SetNewUpgradeAvailable(false);
+        spell6.SetIsShowNewIcon(true);
+
+        spells.AddRange(spell1, spell2, spell3, spell4, spell5, spell6);
+
+        LogicSpellDeck logicSpellDeck1 = new();
+        logicSpellDeck1.SetLogicSpell(spells);
+        spellDecks.Add(logicSpellDeck1);
+
+        logicClientHome.SetSpellDecks(spellDecks);
+
+        LogicSpellCollection logicSpellCollection = new();
+        logicSpellCollection.SetLogicSpell(spells);
+        logicSpellCollection.SetCurrentSort(0);
+
+        logicClientHome.SetSpellCollection(logicSpellCollection);
+        logicClientHome.SetSelectedDeck(0);
+        logicClientHome.SetChestCount(0);
+        logicClientHome.SetIsFreeChestAvailable(false);
+        logicClientHome.SetIsPurchasedChest(false);
+        logicClientHome.SetStarsToStarChest(1);
+        logicClientHome.SetIsStartStarChestTimer(false);
+        logicClientHome.SetIsCrownChestAvailable(false);
+        logicClientHome.SetPageOpened(2);
+        logicClientHome.SetLastShownLevelUp(10);
+        logicClientHome.SetArena(1);
+        logicClientHome.SetShopSeed(1);
+        logicClientHome.SetShopWeekday(1);
+        logicClientHome.SetShopWeekdaySeen(1);
+        logicClientHome.SetShopAvailableSpellCount(0);
+        logicClientHome.SetFreeChestDiamondIndex(0);
+        logicClientHome.SetCrownChestDiamondLoopLength(0);
+        logicClientHome.SetBattleCount(999);
+        logicClientHome.SetRoyalTVflag1(0);
+        logicClientHome.SetRoyalTVflag2(0);
+        logicClientHome.SetRoyalTVflag3(0);
+        logicClientHome.SetReplaySeenCount(0);
+        logicClientHome.SetSpellListCount(0);
+
+        LogicClientAvatar logicClientAvatar = new();
+        logicClientAvatar.SetId(message.GetHomeId());
+        logicClientAvatar.SetName("VadimNotDev");
+        logicClientAvatar.SetIsNameByUser(true);
+        logicClientAvatar.SetNameChangeState(0);
+        logicClientAvatar.SetArena(1);
+        logicClientAvatar.SetScore(999);
+        logicClientAvatar.SetGold(99);
+        logicClientAvatar.SetDiamonds(999);
+        logicClientAvatar.SetFreeDiamonds(0);
+        logicClientAvatar.SetExpPoints(20);
+        logicClientAvatar.SetExpLevel(10);
+        logicClientAvatar.SetCumulativePurchasedDiamonds(0);
+        logicClientAvatar.SetIsInAlliance(false);
+        logicClientAvatar.SetBattleCount(999);
+        logicClientAvatar.SetWinCount(990);
+        logicClientAvatar.SetLoseCount(0);
+        logicClientAvatar.SetWinLoseStreak(0);
+        logicClientAvatar.SetNpcWinCount(9);
+        logicClientAvatar.SetNpcLoseCount(0);
+        logicClientAvatar.SetIsStartingArena(false);
+
+        visitedHomeDataMessage.SetLogicClientHome(logicClientHome);
+        visitedHomeDataMessage.SetLogicClientAvatar(logicClientAvatar);
+        visitedHomeDataMessage.SetVisitorAvatar(logicClientAvatar);
+
+        await _connection.SendMessage(visitedHomeDataMessage);
     }
 
 
