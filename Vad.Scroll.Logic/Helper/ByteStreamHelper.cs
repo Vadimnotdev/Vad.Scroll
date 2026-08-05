@@ -42,6 +42,18 @@ namespace Vad.Scroll.Logic.Helper
             stream.WriteVInt(GlobalID.GetInstanceID(globalid));
         }
 
+        public static void WriteDataReference(ChecksumEncoder encoder, int globalid)
+        {
+            if (globalid <= 0)
+            {
+                encoder.WriteVInt(0);
+                return;
+            }
+
+            encoder.WriteVInt(GlobalID.GetClassID(globalid));
+            encoder.WriteVInt(GlobalID.GetInstanceID(globalid));
+        }
+
         public static int ReadDataReference(ByteStream stream)
         {
             int type = stream.ReadVInt();

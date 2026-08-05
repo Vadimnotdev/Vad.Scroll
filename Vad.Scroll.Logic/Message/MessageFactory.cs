@@ -37,6 +37,8 @@
                 {14113, typeof(VisitHomeMessage) },
                 {14104, typeof(StartMissionMessage) },
                 {14403, typeof(AskForAvatarRankingListMessage) },
+                {14404, typeof(AskForAvatarLocalRankingListMessage) },
+                {14401, typeof(AskForAllianceRankingListMessage) },
             };
         }
 

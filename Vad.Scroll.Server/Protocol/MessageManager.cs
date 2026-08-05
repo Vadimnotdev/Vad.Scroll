@@ -64,6 +64,12 @@ class MessageManager
             case 14403:
                 await OnAskForAvatarRankingListMessage((AskForAvatarRankingListMessage)message);
                 break;
+            case 14404:
+                await OnAskForAvatarLocalRankingListMessage((AskForAvatarLocalRankingListMessage)message);
+                break;
+            case 14401:
+                await OnAskForAllianceRankingListMessage((AskForAllianceRankingListMessage)message);
+                break;
         }
     }
 
@@ -462,6 +468,102 @@ class MessageManager
         avatarRankingListMessage.SetAvatarRankEntries(avatarankingEntries);
 
         await _connection.SendMessage(avatarRankingListMessage);
+    }
+
+    private async Task OnAskForAvatarLocalRankingListMessage(AskForAvatarLocalRankingListMessage message)
+    {
+        List<RankingEntry> rankingEntries = [];
+
+        RankingEntry rankingEntry1 = new();
+        rankingEntry1.SetId(new LogicLong(0, 2));
+        rankingEntry1.SetName("Default_Name");
+        rankingEntry1.SetScore(110);
+        rankingEntry1.SetPreviousOrder(0);
+
+        rankingEntries.Add(rankingEntry1);
+
+        List<AvatarRankingEntry> avatarankingEntries = [];
+
+        for (int i = 0; i < rankingEntries.Count; i++)
+        {
+            AvatarRankingEntry avatarRankingEntry = new();
+            avatarRankingEntry.SetRankingEntry(rankingEntries[i]);
+            avatarRankingEntry.SetExpLevel(10);
+            avatarRankingEntry.SetCountry("US");
+            avatarRankingEntry.SetHomeId(new LogicLong(0, 2));
+            avatarRankingEntry.SetIsInAlliance(false);
+
+            avatarankingEntries.Add(avatarRankingEntry);
+        }
+
+        AvatarLocalRankingListMessage avatarLocalRankingListMessage = new();
+        avatarLocalRankingListMessage.SetAvatarRankEntries(avatarankingEntries);
+
+        await _connection.SendMessage(avatarLocalRankingListMessage);
+    }
+
+    private async Task OnAskForAllianceRankingListMessage(AskForAllianceRankingListMessage message)
+    {
+
+        if (message.GetLocalRanking() == true)
+        {
+            List<RankingEntry> rankingEntries = [];
+
+            RankingEntry rankingEntry1 = new();
+            rankingEntry1.SetId(new LogicLong(0, 2));
+            rankingEntry1.SetName("Local_Clan");
+            rankingEntry1.SetScore(110);
+            rankingEntry1.SetOrder(1);
+            rankingEntry1.SetPreviousOrder(1);
+
+            rankingEntries.Add(rankingEntry1);
+
+            List<AllianceRankingEntry> allianceRankingEntries = [];
+
+            for (int i = 0; i < rankingEntries.Count; i++)
+            {
+                AllianceRankingEntry allianceRankingEntry = new();
+                allianceRankingEntry.SetRankingentry(rankingEntries[i]);
+                allianceRankingEntry.SetAllianceBadge(0);
+                allianceRankingEntry.SetRegion(2);
+                allianceRankingEntry.SetNumberOfMembers(0);
+
+                allianceRankingEntries.Add(allianceRankingEntry);
+            }
+            AllianceLocalRankingListMessage allianceLocalRankingListMessage = new();
+            allianceLocalRankingListMessage.SetAllianceRankingEntrues(allianceRankingEntries);
+            await _connection.SendMessage(allianceLocalRankingListMessage);
+        }
+        else
+        {
+            List<RankingEntry> rankingEntries = [];
+
+            RankingEntry rankingEntry1 = new();
+            rankingEntry1.SetId(new LogicLong(0, 2));
+            rankingEntry1.SetName("Global_Clan");
+            rankingEntry1.SetScore(110);
+            rankingEntry1.SetOrder(1);
+            rankingEntry1.SetPreviousOrder(1);
+
+            rankingEntries.Add(rankingEntry1);
+
+            List<AllianceRankingEntry> allianceRankingEntries = [];
+
+            for (int i = 0; i < rankingEntries.Count; i++)
+            {
+                AllianceRankingEntry allianceRankingEntry = new();
+                allianceRankingEntry.SetRankingentry(rankingEntries[i]);
+                allianceRankingEntry.SetAllianceBadge(0);
+                allianceRankingEntry.SetRegion(0);
+                allianceRankingEntry.SetNumberOfMembers(0);
+
+                allianceRankingEntries.Add(allianceRankingEntry);
+            }
+            AllianceRankingListMessage allianceRankingListMessage = new();
+            allianceRankingListMessage.SetAllianceRankingEntrues(allianceRankingEntries);
+            await _connection.SendMessage(allianceRankingListMessage);
+        }
+
     }
 
 

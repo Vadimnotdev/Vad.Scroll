@@ -36,6 +36,11 @@ namespace Vad.Scroll.Logic.Entry.Ranking
             _score = score;
         }
 
+        public void SetOrder(int order)
+        {
+            _order = order;
+        }
+
         public void SetPreviousOrder(int order)
         {
             _previousOrder = order;
