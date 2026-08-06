@@ -1,11 +1,13 @@
 ﻿using Microsoft.VisualBasic;
 using Vad.Scroll.Logic.Avatar;
+using Vad.Scroll.Logic.Entry.Alliance;
 using Vad.Scroll.Logic.Entry.Friends;
 using Vad.Scroll.Logic.Entry.Ranking;
 using Vad.Scroll.Logic.Entry.RoyalTV;
 using Vad.Scroll.Logic.Entry.Stream;
 using Vad.Scroll.Logic.Home;
 using Vad.Scroll.Logic.Message.ActivityLog;
+using Vad.Scroll.Logic.Message.Alliance;
 using Vad.Scroll.Logic.Message.Auth;
 using Vad.Scroll.Logic.Message.Avatar;
 using Vad.Scroll.Logic.Message.Friends;
@@ -69,6 +71,12 @@ class MessageManager
                 break;
             case 14401:
                 await OnAskForAllianceRankingListMessage((AskForAllianceRankingListMessage)message);
+                break;
+            case 14303:
+                await OnAskForJoinableAlliancesListMessage();
+                break;
+            case 14302:
+                await OnAskForAllianceDataMessage((AskForAllianceDataMessage)message);
                 break;
         }
     }
@@ -564,6 +572,73 @@ class MessageManager
             await _connection.SendMessage(allianceRankingListMessage);
         }
 
+    }
+
+    private async Task OnAskForJoinableAlliancesListMessage()
+    {
+        List<AllianceHeaderEntry> allianceHeaderEntries = [];
+
+        AllianceHeaderEntry allianceHeaderEntry1 = new();
+        allianceHeaderEntry1.SetAllianceId(new LogicLong(0, 1));
+        allianceHeaderEntry1.SetAllianceName("Wise Team");
+        allianceHeaderEntry1.SetAllianceBadge(0);
+        allianceHeaderEntry1.SetAllianceType(0);
+        allianceHeaderEntry1.SetNumberOfMembers(0);
+        allianceHeaderEntry1.SetScore(999);
+        allianceHeaderEntry1.SetRequiredScore(0);
+        allianceHeaderEntry1.SetDonations(10);
+        allianceHeaderEntry1.SetLocale(0);
+        allianceHeaderEntry1.SetRegion(0);
+
+        allianceHeaderEntries.Add(allianceHeaderEntry1);
+
+        JoinableAllianceListMessage joinableAllianceListMessage = new();
+        joinableAllianceListMessage.SetAllianceHeaderentries(allianceHeaderEntries);
+
+        await _connection.SendMessage(joinableAllianceListMessage);
+    }
+
+    private async Task OnAskForAllianceDataMessage(AskForAllianceDataMessage message)
+    {
+        List<AllianceMemberEntry> allianceMemberEntries = [];
+
+        AllianceMemberEntry allianceMember1 = new();
+        allianceMember1.SetAvatarId(new LogicLong(0, 2));
+        allianceMember1.SetFacebookId("id");
+        allianceMember1.SetName("default_name");
+        allianceMember1.SetLocale(0);
+        allianceMember1.SetRole(2);
+        allianceMember1.SetExpLevel(10);
+        allianceMember1.SetScore(777);
+        allianceMember1.SetDonations(10);
+        allianceMember1.SetCurrentRank(2);
+        allianceMember1.SetPreviousRank(1);
+        allianceMember1.SetBoolResult(true);
+        allianceMember1.SetHomeId(new LogicLong(0, 2));
+
+        allianceMemberEntries.Add(allianceMember1);
+
+        AllianceHeaderEntry allianceHeaderEntry = new();
+        allianceHeaderEntry.SetAllianceId(message.GetAllianceId());
+        allianceHeaderEntry.SetAllianceName("Wise Team");
+        allianceHeaderEntry.SetAllianceBadge(0);
+        allianceHeaderEntry.SetAllianceType(1);
+        allianceHeaderEntry.SetNumberOfMembers(1);
+        allianceHeaderEntry.SetScore(999);
+        allianceHeaderEntry.SetRequiredScore(0);
+        allianceHeaderEntry.SetDonations(10);
+        allianceHeaderEntry.SetLocale(0);
+        allianceHeaderEntry.SetRegion(0);
+
+        AllianceFullEntry allianceFullEntry = new();
+        allianceFullEntry.SetAllianceDescription("In wise we trust");
+        allianceFullEntry.SetAllianceHeaderEntry(allianceHeaderEntry);
+        allianceFullEntry.SetAllianceMemberEntries(allianceMemberEntries);
+
+        AllianceDataMessage allianceDataMessage = new();
+        allianceDataMessage.SetAllianceFullEnry(allianceFullEntry);
+
+        await _connection.SendMessage(allianceDataMessage);
     }
 
 

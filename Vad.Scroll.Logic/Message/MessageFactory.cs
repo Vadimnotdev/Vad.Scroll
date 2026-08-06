@@ -1,16 +1,18 @@
 ﻿namespace Vad.Scroll.Logic.Message
 {
     using Vad.Scroll.Logic.Message;
-    using Vad.Scroll.Titan.Logic.Message;
-    using Vad.Scroll.Logic.Message.Auth;
-    using Vad.Scroll.Logic.Message.Home;
-    using Vad.Scroll.Logic.Message.Friends;
-    using Vad.Scroll.Logic.Message.Avatar;
-    using Vad.Scroll.Logic.Message.RoyalTV;
     using Vad.Scroll.Logic.Message.ActivityLog;
+    using Vad.Scroll.Logic.Message.Alliance;
+    using Vad.Scroll.Logic.Message.Auth;
+    using Vad.Scroll.Logic.Message.Avatar;
+    using Vad.Scroll.Logic.Message.Friends;
     using Vad.Scroll.Logic.Message.GameCenter;
+    using Vad.Scroll.Logic.Message.Home;
     using Vad.Scroll.Logic.Message.Mission;
     using Vad.Scroll.Logic.Message.Ranking;
+    using Vad.Scroll.Logic.Message.RoyalTV;
+    using Vad.Scroll.Titan.Logic.Message;
+
     public class LogicScrollMessageFactory : LogicMessageFactory
     {
         public static LogicScrollMessageFactory Instance;
@@ -39,6 +41,8 @@
                 {14403, typeof(AskForAvatarRankingListMessage) },
                 {14404, typeof(AskForAvatarLocalRankingListMessage) },
                 {14401, typeof(AskForAllianceRankingListMessage) },
+                {14303, typeof(AskForJoinableAlliancesListMessage) },
+                {14302, typeof(AskForAllianceDataMessage) },
             };
         }
 
