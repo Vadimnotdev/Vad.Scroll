@@ -43,6 +43,7 @@
                 {14401, typeof(AskForAllianceRankingListMessage) },
                 {14303, typeof(AskForJoinableAlliancesListMessage) },
                 {14302, typeof(AskForAllianceDataMessage) },
+                {14324, typeof(SearchAlliancesMessage) }
             };
         }
 

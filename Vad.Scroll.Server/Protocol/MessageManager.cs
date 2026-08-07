@@ -78,6 +78,9 @@ class MessageManager
             case 14302:
                 await OnAskForAllianceDataMessage((AskForAllianceDataMessage)message);
                 break;
+            case 14324:
+                await OnSearchAlliancesMessage((SearchAlliancesMessage)message);
+                break;
         }
     }
 
@@ -639,6 +642,31 @@ class MessageManager
         allianceDataMessage.SetAllianceFullEnry(allianceFullEntry);
 
         await _connection.SendMessage(allianceDataMessage);
+    }
+
+    private async Task OnSearchAlliancesMessage(SearchAlliancesMessage message)
+    {
+        List<AllianceHeaderEntry> allianceHeaderEntries = [];
+
+        AllianceHeaderEntry allianceHeaderEntry1 = new();
+        allianceHeaderEntry1.SetAllianceId(new LogicLong(0, 1));
+        allianceHeaderEntry1.SetAllianceName("Wise Team");
+        allianceHeaderEntry1.SetAllianceBadge(0);
+        allianceHeaderEntry1.SetAllianceType(1);
+        allianceHeaderEntry1.SetNumberOfMembers(1);
+        allianceHeaderEntry1.SetScore(999);
+        allianceHeaderEntry1.SetRequiredScore(0);
+        allianceHeaderEntry1.SetDonations(10);
+        allianceHeaderEntry1.SetLocale(0);
+        allianceHeaderEntry1.SetRegion(0);
+
+        allianceHeaderEntries.Add(allianceHeaderEntry1);
+
+        AllianceListMessage allianceListMessage = new();
+        allianceListMessage.SetSearchString(message.GetSearchString());
+        allianceListMessage.SetAllianceHeaderEntries(allianceHeaderEntries);
+
+        await _connection.SendMessage(allianceListMessage);
     }
 
 
