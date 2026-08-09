@@ -34,7 +34,7 @@ namespace Vad.Scroll.Logic.Entry.Stream
             _senderAvatarId = id;
         }
 
-        public void SetSenderExpevel(int level)
+        public void SetSenderExpLevel(int level)
         {
             _senderExpLevel = level;
         }

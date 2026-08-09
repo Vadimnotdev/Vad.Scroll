@@ -16,6 +16,7 @@ using Vad.Scroll.Logic.Message.Ranking;
 using Vad.Scroll.Logic.Message.RoyalTV;
 using Vad.Scroll.Logic.Spell;
 using Vad.Scroll.Logic.Timer;
+using Vad.Scroll.Logic.Command;
 using Vad.Scroll.Server.Network.Connection;
 using Vad.Scroll.Titan.Logic.Debug;
 using Vad.Scroll.Titan.Logic.Math;
@@ -80,6 +81,9 @@ class MessageManager
                 break;
             case 14324:
                 await OnSearchAlliancesMessage((SearchAlliancesMessage)message);
+                break;
+            case 14305:
+                await OnJoinAllianceMessage((JoinAllianceMessage)message);
                 break;
         }
     }
@@ -669,5 +673,46 @@ class MessageManager
         await _connection.SendMessage(allianceListMessage);
     }
 
+    private async Task OnJoinAllianceMessage(JoinAllianceMessage message)
+    {
+        List<AvatarStreamEntry> avatarStreamEntries = [];
 
+        JoinAllianceResponseAvatarStreamEntry joinAllianceResponseAvatarStreamEntry = new();
+        joinAllianceResponseAvatarStreamEntry.SetId(new LogicLong(0, 1));
+        joinAllianceResponseAvatarStreamEntry.SetSenderAvatarId(new LogicLong(0, 1));
+        joinAllianceResponseAvatarStreamEntry.SetSenderExpLevel(10);
+        joinAllianceResponseAvatarStreamEntry.SetIsRemoved(false);
+        joinAllianceResponseAvatarStreamEntry.SetIsNew(true);
+
+        joinAllianceResponseAvatarStreamEntry.SetAllianceId(message.GetAllianceId());
+        joinAllianceResponseAvatarStreamEntry.SetAllianceName("Wise Team");
+        joinAllianceResponseAvatarStreamEntry.SetAllianceBadge(0);
+        joinAllianceResponseAvatarStreamEntry.SetMessage("Ok ok ok");
+        joinAllianceResponseAvatarStreamEntry.SetSenderHomeId(new LogicLong(0, 1));
+
+        avatarStreamEntries.Add(joinAllianceResponseAvatarStreamEntry);
+
+        AvatarStreamMessage avatarStreamMessage = new();
+        avatarStreamMessage.SetAvatarStreamEntry(avatarStreamEntries);
+
+        LogicJoinAllianceCommand logicJoinAllianceCommand = new();
+
+        logicJoinAllianceCommand.SetTickWhenGiven(1);
+        logicJoinAllianceCommand.SetExecuteTick(1);
+        logicJoinAllianceCommand.SetExecutorAccountId(new LogicLong(0, 1));
+        logicJoinAllianceCommand.SetId(1);
+
+        logicJoinAllianceCommand.SetAllianceId(message.GetAllianceId());
+        logicJoinAllianceCommand.SetAllainceName("Wise Team");
+        logicJoinAllianceCommand.SetAllainceBadge(0);
+        logicJoinAllianceCommand.SetIsAllianceOwner(false);
+
+        AvailableServerCommandMessage availableServerCommandMessage = new();
+        availableServerCommandMessage.SetServerCommand(logicJoinAllianceCommand);
+
+        await _connection.SendMessage(avatarStreamMessage);
+        await _connection.SendMessage(availableServerCommandMessage);
+
+
+    }
 }

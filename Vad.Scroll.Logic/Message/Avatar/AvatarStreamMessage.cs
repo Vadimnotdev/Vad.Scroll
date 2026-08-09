@@ -6,12 +6,7 @@ namespace Vad.Scroll.Logic.Message.Avatar
 {
     public class AvatarStreamMessage: PiranhaMessage
     {
-        private List<AvatarStreamEntry> avatarStreamEntries;
-
-        public AvatarStreamMessage() 
-        {
-            avatarStreamEntries = [];
-        } 
+        private List<AvatarStreamEntry> avatarStreamEntries = [];
 
         public override void Encode()
         {
