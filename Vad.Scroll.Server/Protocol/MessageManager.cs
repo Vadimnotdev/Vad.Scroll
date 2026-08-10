@@ -27,7 +27,7 @@ class MessageManager
 {
     private ClientConnection _connection;
 
-    public int _messageCount;
+    public int _messageCount = 0;
 
     public MessageManager(ClientConnection connection)
     {
@@ -86,6 +86,9 @@ class MessageManager
                 break;
             case 14305:
                 await OnJoinAllianceMessage((JoinAllianceMessage)message);
+                break;
+            case 14315:
+                await OnChatToAllianceStreamMessage((ChatToAllianceStreamMessage)message);
                 break;
         }
     }
@@ -725,16 +728,39 @@ class MessageManager
         allianceEventStreamEntry.SetEventType(3);
         allianceEventStreamEntry.SetEventActionerId(new LogicLong(0, 1));
         allianceEventStreamEntry.SetEventUserName("BadRandom");
-        
-        AllianceStreamMessage allianceStreamMessage = new();
-        allianceStreamMessage.SetAllianceEventStreamEntry(allianceEventStreamEntry);
 
-        await _connection.SendMessage(avatarStreamMessage);
+        AllianceStreamMessage allianceStreamMessage = new();
+        allianceStreamMessage.AddStreamEntry(allianceEventStreamEntry);
+
+        
         await _connection.SendMessage(availableServerCommandMessage);
         await _connection.SendMessage(allianceStreamMessage);
-        
-        _messageCount ++;
+        await _connection.SendMessage(avatarStreamMessage);
 
+        _messageCount++;
+
+    }
+
+    private async Task OnChatToAllianceStreamMessage(ChatToAllianceStreamMessage message)
+    {
+        ChatStreamEntry chatStreamEntry = new();
+        chatStreamEntry.SetId(new LogicLong(0, _messageCount));
+        chatStreamEntry.SetSenderAvatarId(new LogicLong(0, 1));
+        chatStreamEntry.SetHomeid(new LogicLong(0, 1));
+        chatStreamEntry.SetSenderName("VadimNotDev");
+        chatStreamEntry.SetSenderLevel(10);
+        chatStreamEntry.SetSenderRole(1);
+        chatStreamEntry.SetAgeSeconds(1);
+        chatStreamEntry.SetIsRemoved(false);
+
+        chatStreamEntry.SetMessage(message.GetMessage());
+
+        AllianceStreamMessage allianceStreamMessage = new();
+        allianceStreamMessage.AddStreamEntry(chatStreamEntry);
+
+        await _connection.SendMessage(allianceStreamMessage);
+
+        _messageCount++;
 
     }
 }

@@ -12,7 +12,7 @@ namespace Vad.Scroll.Logic.Entry.Stream
         private string _message;
         private LogicLong _senderHomeId;
 
-        public void Encode(ChecksumEncoder encoder)
+        public override void Encode(ChecksumEncoder encoder)
         {
             base.Encode(encoder);
             encoder.WriteLong(_allianceId);

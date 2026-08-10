@@ -13,7 +13,7 @@ namespace Vad.Scroll.Logic.Entry.Stream
         private bool _isRemoved;
         private bool _isNew;
 
-        public void Encode(ChecksumEncoder encoder)
+        public virtual void Encode(ChecksumEncoder encoder)
         {
             encoder.WriteLong(_id);
             encoder.WriteLong(_senderAvatarId);

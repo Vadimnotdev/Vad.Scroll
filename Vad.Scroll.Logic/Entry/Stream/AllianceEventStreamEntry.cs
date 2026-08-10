@@ -10,7 +10,7 @@ namespace Vad.Scroll.Logic.Entry.Stream
         private LogicLong _eventActionerId;
         private string _eventUserName;
 
-        public void Encode(ChecksumEncoder encoder)
+        public override void Encode(ChecksumEncoder encoder)
         {
             base.Encode(encoder);
             encoder.WriteVInt(_eventType); //1 = Kick 2 = user accepted 3 =  user joined 4 = user left 5 = user promoted 6 = user demoted
@@ -33,7 +33,7 @@ namespace Vad.Scroll.Logic.Entry.Stream
             _eventUserName = name;
         }
 
-        public override int GetStreamentryType()
+        public override int GetStreamEntryType()
         {
             return 4;
         }

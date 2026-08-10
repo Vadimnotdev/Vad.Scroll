@@ -3,25 +3,45 @@ using Vad.Scroll.Logic.Entry.Stream;
 
 namespace Vad.Scroll.Logic.Message.Alliance
 {
-    public class AllianceStreamMessage: PiranhaMessage
+    public class AllianceStreamMessage : PiranhaMessage
     {
-        AllianceEventStreamEntry allianceEventStreamEntry = new();
+        List<StreamEntry> streamEntries;
+
+        public AllianceStreamMessage()
+        {
+            streamEntries = new();
+        }
 
         public override void Encode()
         {
             base.Encode();
-            stream.WriteVInt(allianceEventStreamEntry.GetStreamentryType());
-            allianceEventStreamEntry.Encode(stream);
+
+            if (streamEntries.Count != 0)
+            {
+                stream.WriteVInt(streamEntries.Count);
+
+                for (int i = 0; i < streamEntries.Count; i++)
+                {
+                    stream.WriteVInt(streamEntries[i].GetStreamEntryType());
+
+                    streamEntries[i].Encode(stream);
+                }
+            }
+            else
+            {
+                stream.WriteVInt(-1);
+            }
         }
 
-        public void SetAllianceEventStreamEntry(AllianceEventStreamEntry entry)
+        public void AddStreamEntry(StreamEntry entry)
         {
-            allianceEventStreamEntry = entry;
+            streamEntries.Add(entry);
         }
 
         public override int GetMessageType()
         {
-            return 24312;
+            return 24311;
         }
+
     }
 }

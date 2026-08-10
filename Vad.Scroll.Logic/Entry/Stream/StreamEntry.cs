@@ -15,7 +15,7 @@ namespace Vad.Scroll.Logic.Entry.Stream
         private int _ageSeconds;
         private bool _isRemoved;
 
-        public void Encode(ChecksumEncoder encoder)
+        public virtual void Encode(ChecksumEncoder encoder)
         {
             ByteStreamHelper.EncodeLogicLong(encoder, _id);
             ByteStreamHelper.EncodeLogicLong(encoder, _senderAvatarId);
@@ -67,7 +67,7 @@ namespace Vad.Scroll.Logic.Entry.Stream
             _isRemoved = isRemoved;
         }
 
-        public virtual int GetStreamentryType()
+        public virtual int GetStreamEntryType()
         {
             return 0;
         }
