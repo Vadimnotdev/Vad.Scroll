@@ -27,6 +27,8 @@ class MessageManager
 {
     private ClientConnection _connection;
 
+    public int _messageCount;
+
     public MessageManager(ClientConnection connection)
     {
         this._connection = connection;
@@ -710,8 +712,28 @@ class MessageManager
         AvailableServerCommandMessage availableServerCommandMessage = new();
         availableServerCommandMessage.SetServerCommand(logicJoinAllianceCommand);
 
+        AllianceEventStreamEntry allianceEventStreamEntry = new();
+        allianceEventStreamEntry.SetId(new LogicLong(0, _messageCount));
+        allianceEventStreamEntry.SetSenderAvatarId(new LogicLong(0, 1));
+        allianceEventStreamEntry.SetHomeid(new LogicLong(0, 1));
+        allianceEventStreamEntry.SetSenderName("VadimNotDev");
+        allianceEventStreamEntry.SetSenderLevel(10);
+        allianceEventStreamEntry.SetSenderRole(1);
+        allianceEventStreamEntry.SetAgeSeconds(1);
+        allianceEventStreamEntry.SetIsRemoved(false);
+
+        allianceEventStreamEntry.SetEventType(3);
+        allianceEventStreamEntry.SetEventActionerId(new LogicLong(0, 1));
+        allianceEventStreamEntry.SetEventUserName("BadRandom");
+        
+        AllianceStreamMessage allianceStreamMessage = new();
+        allianceStreamMessage.SetAllianceEventStreamEntry(allianceEventStreamEntry);
+
         await _connection.SendMessage(avatarStreamMessage);
         await _connection.SendMessage(availableServerCommandMessage);
+        await _connection.SendMessage(allianceStreamMessage);
+        
+        _messageCount ++;
 
 
     }
