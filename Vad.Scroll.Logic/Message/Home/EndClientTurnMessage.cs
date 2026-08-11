@@ -6,6 +6,7 @@ namespace Vad.Scroll.Logic.Message.Home
     public class EndClientTurnMessage: PiranhaMessage
     {
         private List<LogicCommand> _commands = [];
+        private List<PiranhaMessage> _responses = [];
         private int _tick;
         private int _checksum;
 
@@ -14,10 +15,10 @@ namespace Vad.Scroll.Logic.Message.Home
             base.Decode();
             _tick = stream.ReadVInt();
             _checksum = stream.ReadVInt();
-            int VInt = stream.ReadVInt();
-            for (int i = 0; i < VInt;  i++)
+            int commandCount = stream.ReadVInt();
+            for (int i = 0; i < commandCount; i++)
             {
-                _commands.Add(LogicCommandManager.DecodeCommand(stream));
+                LogicCommandManager.DecodeCommand(stream, _responses);
             }
         }
 
@@ -36,6 +37,10 @@ namespace Vad.Scroll.Logic.Message.Home
             return _checksum;
         }
 
+        public List<PiranhaMessage> GetResponseMessages()
+        {
+            return _responses;
+        }
         public override int GetMessageType()
         {
             return 14102;

@@ -47,6 +47,8 @@
                 {14305, typeof(JoinAllianceMessage) },
                 {14102, typeof(EndClientTurnMessage) },
                 {14315, typeof(ChatToAllianceStreamMessage) },
+                {14308, typeof(LeaveAllianceMessage) },
+                {14301, typeof(CreateAllianceMessage) },
             };
         }
 

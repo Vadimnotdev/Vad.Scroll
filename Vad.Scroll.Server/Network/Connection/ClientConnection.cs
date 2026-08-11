@@ -2,6 +2,7 @@
 using System.Security.Principal;
 using System.Threading.Tasks;
 using Vad.Scroll.Server.Protocol;
+using Vad.Scroll.Server.Protocol.Managers;
 using Vad.Scroll.Titan.Logic;
 using Vad.Scroll.Titan.Logic.Math;
 using Vad.Scroll.Titan.Logic.Message;
