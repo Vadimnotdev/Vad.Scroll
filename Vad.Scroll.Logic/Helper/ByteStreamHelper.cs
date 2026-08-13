@@ -1,5 +1,7 @@
-﻿using Vad.Scroll.Logic.Data;
+﻿using System.Text;
+using Vad.Scroll.Logic.Data;
 using Vad.Scroll.Titan.Logic.DataStream;
+using Vad.Scroll.Titan.Logic.Debug;
 using Vad.Scroll.Titan.Logic.Math;
 
 namespace Vad.Scroll.Logic.Helper
@@ -90,6 +92,52 @@ namespace Vad.Scroll.Logic.Helper
             stream.WriteVInt(ints.Count);
 
             foreach (int i in ints) stream.WriteVInt(i);
+        }
+
+        public static void EncodeSpellList(ChecksumEncoder encoder, int spelltype, List<int> spells)
+        {
+            if (spells.Count > 0)
+            {
+                encoder.WriteVInt(spells.Count);
+                for (int i = 0;  i < spells.Count; i++)
+                {
+                    WriteDataReference(encoder, spelltype, spells[i]);
+                }
+            }
+        }
+
+        public static void EncodeSpellList(ByteStream stream, int spelltype, List<int> spells)
+        {
+            if (spells.Count > 0)
+            {
+                stream.WriteVInt(spells.Count);
+                for (int i = 0; i < spells.Count; i++)
+                {
+                    WriteDataReference(stream, spelltype, spells[i]);
+                }
+            }
+        }
+
+        public static List<int> DecodeSpellList(ByteStream stream)
+        {
+            int count = stream.ReadVInt();
+            List<int> spellDatas = [];
+
+            if (count > -1)
+            {
+                if (count >= 200)
+                {
+                    Debugger.Warning($"DecodeSpellList: List size too big. {count}");
+                }
+
+                for (int i = 0; i < count; i++)
+                {
+                    int DataReference = ReadDataReference(stream);
+                    spellDatas.Add(DataReference);
+                }
+            }
+
+            return spellDatas;
         }
     }
 }

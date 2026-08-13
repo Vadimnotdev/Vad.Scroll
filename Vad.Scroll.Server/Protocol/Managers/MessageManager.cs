@@ -725,7 +725,7 @@ class MessageManager
         availableServerCommandMessage.SetServerCommand(logicJoinAllianceCommand);
 
         AllianceEventStreamEntry allianceEventStreamEntry = new();
-        allianceEventStreamEntry.SetId(new LogicLong(0, _messageCount));
+        allianceEventStreamEntry.SetId(new LogicLong(0, MessageCounter.GetCount()));
         allianceEventStreamEntry.SetSenderAvatarId(new LogicLong(0, 1));
         allianceEventStreamEntry.SetHomeid(new LogicLong(0, 1));
         allianceEventStreamEntry.SetSenderName("VadimNotDev");
@@ -753,7 +753,7 @@ class MessageManager
     private async Task OnChatToAllianceStreamMessage(ChatToAllianceStreamMessage message)
     {
         ChatStreamEntry chatStreamEntry = new();
-        chatStreamEntry.SetId(new LogicLong(0, _messageCount));
+        chatStreamEntry.SetId(new LogicLong(0, MessageCounter.GetCount()));
         chatStreamEntry.SetSenderAvatarId(new LogicLong(0, 1));
         chatStreamEntry.SetHomeid(new LogicLong(0, 1));
         chatStreamEntry.SetSenderName("VadimNotDev");
@@ -809,7 +809,7 @@ class MessageManager
         availableServerCommandMessage.SetServerCommand(logicJoinAllianceCommand);
 
         AllianceEventStreamEntry allianceEventStreamEntry = new();
-        allianceEventStreamEntry.SetId(new LogicLong(0, _messageCount));
+        allianceEventStreamEntry.SetId(new LogicLong(0, MessageCounter.GetCount()));
         allianceEventStreamEntry.SetSenderAvatarId(new LogicLong(0, 1));
         allianceEventStreamEntry.SetHomeid(new LogicLong(0, 1));
         allianceEventStreamEntry.SetSenderName("VadimNotDev");

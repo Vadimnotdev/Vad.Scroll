@@ -1,10 +1,11 @@
-﻿using Vad.Scroll.Titan.Logic.DataStream;
+﻿using Vad.Scroll.Logic.Donation;
+using Vad.Scroll.Logic.Entry.Stream;
+using Vad.Scroll.Logic.Message.Alliance;
+using Vad.Scroll.Logic.Message.Avatar;
+using Vad.Scroll.Titan.Logic.DataStream;
 using Vad.Scroll.Titan.Logic.Debug;
 using Vad.Scroll.Titan.Logic.Math;
-using Vad.Scroll.Logic.Entry.Stream;
-using Vad.Scroll.Logic.Message.Avatar;
 using Vad.Scroll.Titan.Logic.Message;
-
 namespace Vad.Scroll.Logic.Command
 {
     public class LogicCommandManager
@@ -42,6 +43,8 @@ namespace Vad.Scroll.Logic.Command
                     return new LogicJoinAllianceCommand();
                 case 533:
                     return new LogicSendAllianceMailCommand();
+                case 524:
+                    return new LogicRequestSpellsCommand();
                 default:  
                     return null;
                     
@@ -54,6 +57,8 @@ namespace Vad.Scroll.Logic.Command
             {
                 case LogicSendAllianceMailCommand mailCommand:
                     return OnLogicSendAllianceMailCommand(mailCommand);
+                case LogicRequestSpellsCommand requestSpellsCommand:
+                    return OnLogicRequestSpellsCommand(requestSpellsCommand);
                 default:
                     return null;
             }
@@ -91,6 +96,40 @@ namespace Vad.Scroll.Logic.Command
             AvatarStreamEntryMessage message = new();
             message.SetAvatarStreanEntry(entry);
             return message;
+        }
+
+        private static AllianceStreamEntryMessage OnLogicRequestSpellsCommand(LogicRequestSpellsCommand command)
+        {
+            List<DonationContainer> donationContainers = [];
+            for(int i = 0; i < command.GetSpellList().Count; i++)
+            {
+                DonationContainer donationContainer = new();
+                donationContainer.SetAvatarId(new LogicLong(0, 1));
+                donationContainer.AddSpell(command.GetSpellList()[i]);
+                donationContainer.SetSpellType(command.GetSpellType());
+                donationContainers.Add(donationContainer);
+            }
+
+            DonateStreamEntry donateStreamEntry = new();
+            donateStreamEntry.SetId(new LogicLong(0, MessageCounter.GetCount()));
+            donateStreamEntry.SetSenderAvatarId(new LogicLong(0, 1));
+            donateStreamEntry.SetHomeid(new LogicLong(0, 1));
+            donateStreamEntry.SetSenderName("VadimNotDev");
+            donateStreamEntry.SetSenderLevel(10);
+            donateStreamEntry.SetSenderRole(1);
+            donateStreamEntry.SetAgeSeconds(1);
+            donateStreamEntry.SetIsRemoved(false);
+
+            donateStreamEntry.SetDonationContainers(donationContainers);
+            donateStreamEntry.SetSpells(command.GetSpellList());
+            donateStreamEntry.SetSpellsType(command.GetSpellType());
+            donateStreamEntry.SetTotalCapacity(command.GetSpellList().Count);
+            donateStreamEntry.SetUsedCapacity(0);//Donated cards count
+            donateStreamEntry.SetMessage(command.GetMessage());
+
+            AllianceStreamEntryMessage allianceStreamEntryMessage = new AllianceStreamEntryMessage();
+            allianceStreamEntryMessage.SetAllianceStreamEntry(donateStreamEntry);
+            return allianceStreamEntryMessage;
         }
 
     }
